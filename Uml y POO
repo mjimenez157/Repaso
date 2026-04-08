@@ -1,0 +1,53 @@
+class Empleado:
+    def __init__(self, nombre):
+        self.nombre = nombre  # Atributo
+
+    def calcular_salario(self):
+        # Este método se define aquí para que las subclases lo implementen
+        pass
+
+# Subclases (Herencia)
+class EmpleadoFijo(Empleado):
+    def __init__(self, nombre, salario_mensual):
+        super().__init__(nombre)
+        self.salario_mensual = salario_mensual
+
+    def calcular_salario(self):
+        return self.salario_mensual
+
+class EmpleadoPorHoras(Empleado):
+    def __init__(self, nombre, horas_trabajadas, valor_hora):
+        super().__init__(nombre)
+        self.horas_trabajadas = horas_trabajadas
+        self.valor_hora = valor_hora
+
+    def calcular_salario(self):
+        return self.horas_trabajadas * self.valor_hora
+
+# Clase de Gestión
+class Empresa:
+    def __init__(self):
+        self.empleados = [] # Atributo: lista de empleados
+
+    def agregar_empleado(self, empleado):
+        self.empleados.append(empleado)
+
+    def calcular_nomina(self):
+        total_nomina = 0
+        for emp in self.empleados:
+            # Aquí ocurre el Polimorfismo
+            total_nomina += emp.calcular_salario()
+        return total_nomina
+
+# Ejemplo de Ejecución
+mi_empresa = Empresa()
+
+# Creamos los objetos
+emp1 = EmpleadoFijo("Maria", 2000)
+emp2 = EmpleadoPorHoras("Carlos", 40, 15)
+
+# Los agregamos a la empresa
+mi_empresa.agregar_empleado(emp1)
+mi_empresa.agregar_empleado(emp2)
+
+print(f"Total de la nómina: ${mi_empresa.calcular_nomina()}")
